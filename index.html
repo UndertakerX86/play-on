@@ -22,29 +22,27 @@ html,body{user-select:none;-webkit-user-select:none;height:100%;overflow:hidden;
 section{perspective:900px}
 .on .w i{animation:var(--in,slam) .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,1.5s) + var(--i)*var(--gap,16ms))}
 .on p,.on .row,.on>button{animation:rise .8s cubic-bezier(.16,1,.3,1) calc(var(--d,1.5s) + .5s) both}
-.on .big{animation:spinin 1.3s cubic-bezier(.16,1,.3,1) 1.4s both}
+.on .big{animation:punch .8s cubic-bezier(.2,.8,.3,1) 1.4s both}
 .off .w i{animation:away .4s cubic-bezier(.5,0,.9,.5) both}
 #open{--d:2.7s;--gap:55ms;--in:slam}
-#fading{--in:unfold}#catru{--in:fade}#gongs{--in:slam}#makers{--in:flip}#survives{--in:write}#hundred{--in:drop}#club{--in:spin}#videos{--in:whip;--gap:12ms}#end{--in:storm;--d:1.35s;--gap:90ms}
+#fading{--in:unfold}#catru{--in:fade}#gongs{--in:slam}#makers{--in:drop}#survives{--in:write}#hundred{--in:drop}#club{--in:knock}#videos{--in:whip;--gap:12ms}#end{--in:knock;--d:1.35s;--gap:90ms}
 #gone .w i,#clap .w i{animation:none}
 @keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(-30deg)}30%{opacity:1}to{opacity:1;transform:none}}
-@keyframes slam{from{opacity:0;transform:translateZ(820px) rotate(calc((var(--z) - .5)*90deg))}35%{opacity:1}to{opacity:1;transform:none}}
-@keyframes storm{from{opacity:0;transform:rotate(var(--a)) translateX(70vw) rotate(720deg) scale(.2)}30%{opacity:1}to{opacity:1;transform:rotate(360deg) translateX(0) rotate(0deg) scale(1)}}
+@keyframes slam{from{opacity:0;transform:translateZ(820px) }35%{opacity:1}to{opacity:1;transform:none}}
 @keyframes unfold{from{opacity:0;transform-origin:0 100%;transform:rotate(-80deg)}to{opacity:1;transform-origin:0 100%;transform:none}}
 @keyframes fade{from{opacity:0;transform:scale(1.9) translateX(calc((var(--z) - .5)*3em))}to{opacity:1;transform:none}}
 @keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(-20%)}}
-@keyframes spin{from{opacity:0;transform:rotateY(270deg)}40%{opacity:1}to{opacity:1;transform:none}}
-@keyframes flip{from{opacity:0;transform:rotateX(-180deg)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes knock{0%{opacity:0;transform:scale(3.4)}18%{opacity:1;transform:scale(.9) translate(.08em,-.06em)}34%{transform:scale(1.25) translate(-.07em,.05em)}50%{transform:scale(.96)}66%{transform:scale(1.1) translate(.04em,.03em)}100%{opacity:1;transform:none}}
 @keyframes whip{from{opacity:0;transform:translateX(-90vw) skewX(50deg) scaleX(3)}40%{opacity:1}to{opacity:1;transform:none}}
-@keyframes spinin{from{opacity:0;transform:rotateY(900deg) scale(.1)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes punch{0%{opacity:0;transform:scale(4)}20%{opacity:1;transform:scale(.86)}38%{transform:scale(1.3) translateX(.04em)}56%{transform:scale(.95) translateX(-.03em)}74%{transform:scale(1.1)}100%{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes away{to{opacity:0;transform:translate3d(calc((var(--z) - .5)*70vw),calc((var(--y) - .5)*70vh),300px) rotate(var(--a))}}
+@keyframes away{to{opacity:0;transform:translate3d(calc((var(--z) - .5)*70vw),calc((var(--y) - .5)*70vh),300px)}}
 @keyframes pop{from{opacity:0;transform:scale(3) rotate(-7deg)}55%{opacity:1;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes gone{to{opacity:0;transform:scale(1.5)}}
 #word{position:fixed;inset:0;z-index:3;display:grid;place-content:center;pointer-events:none;visibility:hidden;perspective:900px;white-space:pre;font:800 min(52vh,calc(130vw/var(--n,6)))/1 Phudu,sans-serif;-webkit-text-stroke:.035em var(--gold);paint-order:stroke fill}#word.hit{visibility:visible}
 #word span{position:relative;display:block}#word b{display:inline-block;font-weight:inherit}#word span::before,#word span::after{position:absolute;inset:0}
 @keyframes w-show{from{opacity:0;transform:scale(1.6)}}
-@keyframes w-dust{to{opacity:0;transform:translate(-55vw,calc(var(--s)*70vh)) rotate(-220deg) scale(.2)}}
+@keyframes w-dust{to{opacity:0;transform:translate(-55vw,calc(var(--s)*70vh)) scale(.3)}}
 .w-fading b{animation:w-show .2s calc(var(--i)*25ms) backwards,w-dust .75s calc(.35s + (var(--n) - var(--i))*45ms) ease-in forwards}
 @keyframes w-up{0%{transform:translateX(-110vw)}22%,58%{transform:none}100%{transform:translateY(-110vh)}}@keyframes w-down{0%{transform:translateX(110vw)}22%,58%{transform:none}100%{transform:translateY(110vh)}}
 .w-catru b{visibility:hidden}.w-catru span::before,.w-catru span::after{content:attr(data-w);clip-path:inset(-20% -9% 48% -9%);animation:w-up 1.05s cubic-bezier(.6,0,.3,1) both}.w-catru span::after{clip-path:inset(52% -9% -20% -9%);animation-name:w-down}
@@ -52,16 +50,16 @@ section{perspective:900px}
 .w-gongs span{animation:w-gong 1s both}.w-gongs span::before,.w-gongs span::after{content:attr(data-w);color:transparent;paint-order:normal;-webkit-text-stroke-width:.012em;animation:w-echo .7s .16s ease-out both}.w-gongs span::after{animation-delay:.36s}
 @keyframes w-nail{0%{transform:translateY(-120vh)}50%{transform:none}62%{transform:translateY(12%) scale(1.25,.7)}78%{transform:translateY(-5%) scale(.95,1.08)}100%{transform:none}}@keyframes w-sink{to{transform:translateY(120vh) rotate(calc(var(--s)*90deg))}}
 .w-makers b{animation:w-nail .42s calc(var(--i)*75ms) ease-in backwards,w-sink .35s calc(.88s + var(--i)*20ms) cubic-bezier(.6,0,1,.5) forwards}
-@keyframes w-flip{from{opacity:0;transform:rotateY(560deg) scale(.2)}}@keyframes w-fly{to{opacity:0;transform:rotateX(-200deg) translateZ(700px)}}
-.w-survives b{animation:w-flip .6s calc(var(--i)*35ms) cubic-bezier(.2,.8,.3,1) backwards,w-fly .35s calc(.8s + var(--i)*15ms) ease-in forwards}
+@keyframes w-meter{0%{transform:scaleY(0)}12%{transform:scaleY(1.7)}24%{transform:scaleY(.4)}36%{transform:scaleY(1.45)}48%{transform:scaleY(.7)}60%{transform:scaleY(1.25)}72%,100%{transform:none}}@keyframes w-out{to{transform:scaleY(0)}}
+.w-survives b{transform-origin:50% 82%;animation:w-meter .85s calc(var(--s)*.12s + .06s) linear backwards,w-out .12s calc(1s + var(--i)*20ms) forwards}
 @keyframes w-roll{0%{transform:translateY(-130vh)}20%{transform:translateY(110vh)}20.1%{transform:translateY(-130vh)}45%{transform:translateY(110vh)}45.1%{transform:translateY(-130vh)}80%{transform:translateY(6%)}100%{transform:none}}@keyframes w-rush{to{opacity:0;transform:scale(5)}}
 .w-hundred b{animation:w-roll .6s calc(var(--i)*90ms) ease-out backwards,w-rush .3s .95s ease-in forwards}
-@keyframes w-orbit{from{opacity:0;transform:rotate(calc(480deg + var(--i)*60deg)) translateX(60vw) rotate(300deg) scale(.3)}}@keyframes w-spiral{to{opacity:0;transform:rotate(200deg) translateX(45vw) scale(.2)}}
-.w-club b{animation:w-orbit .75s calc(var(--i)*30ms) cubic-bezier(.15,.8,.3,1) backwards,w-spiral .4s calc(.82s + var(--i)*20ms) ease-in forwards}
+@keyframes w-crop{0%{transform:translate(95%,10%) scale(4.2)}24%{transform:translate(-60%,-6%) scale(3.2)}34%{transform:translate(20%,12%) scale(2.2)}58%{transform:none}88%{transform:scale(1.5)}94%{transform:scale(2.6)}100%{transform:scale(9)}}
+.w-club span{animation:w-crop 1.08s steps(1) both,w-gone 0s 1.08s forwards}@keyframes w-gone{to{visibility:hidden}}
 @keyframes w-tear{0%{transform:translateX(-14%) skewX(-24deg);clip-path:inset(0 -9% 62% -9%)}14%{transform:translateX(9%) skewX(14deg);clip-path:inset(38% -9% 0 -9%)}28%{transform:translateX(-5%);clip-path:inset(-20% -9%)}62%{transform:translateX(7%) skewX(20deg);clip-path:inset(20% -9% 30% -9%)}74%{transform:none;clip-path:inset(-20% -9%)}90%{transform:translateX(30%) skewX(-40deg);clip-path:inset(45% -9% 40% -9%)}100%{transform:translateX(120vw);clip-path:inset(48% -9%)}}
 .w-videos span{animation:w-tear 1.05s steps(1) both}.w-videos span::before,.w-videos span::after{content:attr(data-w);z-index:-1;-webkit-text-stroke:0;color:#1f8ea8;transform:translate(-3.5%,2%)}.w-videos span::after{color:#b0318f;transform:translate(3.5%,-2%)}
-@keyframes w-crash{from{opacity:0;transform:scale(6) rotate(-14deg)}70%{opacity:1;transform:scale(.88)}to{transform:none}}@keyframes w-burst{to{opacity:0;transform:translate(calc((var(--i) - var(--n)/2)*24vw),calc(var(--s)*150vh)) rotate(calc(var(--s)*900deg)) scale(2)}}
-.w-end span{animation:w-crash .3s ease-in both}.w-end b{animation:w-burst .45s .7s cubic-bezier(.4,0,1,.7) forwards}
+@keyframes w-crash{0%{opacity:0;transform:scale(6)}22%{opacity:1;transform:scale(.88)}38%{transform:scale(1.4)}50%{transform:scale(.95)}64%{transform:scale(1.3)}78%{transform:scale(.97)}100%{transform:none}}@keyframes w-burst{to{opacity:0;transform:translate(calc((var(--i) - var(--n)/2)*30vw),calc(var(--s)*170vh)) scale(2.2)}}
+.w-end span{animation:w-crash .75s both}.w-end b{animation:w-burst .4s .95s cubic-bezier(.4,0,1,.7) forwards}
 @keyframes hit{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(calc(var(--k)*4))}25%{opacity:1}to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--k))}}
 #next.hit{animation:hit .3s cubic-bezier(.16,1,.3,1) both}
 section{position:fixed;left:clamp(20px,5vw,96px);top:0;bottom:24vh;width:min(43vw,760px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;pointer-events:none;visibility:hidden}
@@ -153,6 +151,6 @@ dialog h2{font-size:34px;text-shadow:none;margin-bottom:14px}dialog p{font-size:
 <button id="shut">Close</button></dialog>
 <div id="fail"><h2>This browser can’t draw 3D.</h2><p>Open the page in Chrome or Edge, or play the film instead.</p></div>
 <script>addEventListener('error',e=>{if(!document.body.classList.contains('ready'))document.getElementById('fail').style.display='grid'})</script>
-<script defer src="./assets/main-60c4ab32f041.js"></script>
+<script defer src="./assets/main-69efba5e5e6e.js"></script>
 </body>
 </html>
